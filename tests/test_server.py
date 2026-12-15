@@ -16,6 +16,11 @@ class Test(unittest.TestCase):
     def test_google_loop(self):
         with patch.object(server,"google",return_value={"automations":[],"nextPageToken":"x"}):
             with self.assertRaises(ValueError): server.google_pages("h")
+    def test_partial_pages(self):
+        pages=[]
+        with patch.object(server,"google",side_effect=[{"automations":[{"name":"a"}],"nextPageToken":"x"},RuntimeError("provider unavailable")]):
+            with self.assertRaises(RuntimeError): server.google_pages("h",pages)
+        self.assertEqual(len(pages),1)
     def test_receipt(self):
         with tempfile.TemporaryDirectory() as t,patch.object(server,"EXPORT",pathlib.Path(t)):
             payload={"response":"abso-fucking-lutely\n  EXACT"}

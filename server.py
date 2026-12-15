@@ -23,6 +23,7 @@ class Alexa:
     def __enter__(self):
         env=dict(os.environ)
         env.pop("ALEXA_MCP_ALLOW_WRITE",None)
+        env.pop("SAI_GOOGLE_ACCESS_TOKEN",None)
         env.update(ALEXA_MCP_AMAZON_PAGE="amazon.com",ALEXA_MCP_ACCEPT_LANGUAGE="en-US",ALEXA_MCP_PROXY_BIND="127.0.0.1",ALEXA_MCP_PROXY_IP="127.0.0.1")
         self.p=subprocess.Popen(["node",str(ALEXA/"dist/index.js")],cwd=ALEXA,env=env,stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True,encoding="utf-8")
         self.q=queue.Queue(maxsize=64); self.n=0
@@ -81,8 +82,9 @@ def google(name,args):
             if len(b)>MAX: raise ValueError("Google response exceeds cap")
             return unwrap(json.loads(b))
     except urllib.error.HTTPError as e: raise RuntimeError("Google Home HTTP "+str(e.code)+"; check approval and local OAuth") from None
-def google_pages(structure):
-    pages=[]; seen=set(); token=None
+def google_pages(structure,pages=None):
+    if pages is None: pages=[]
+    seen=set(); token=None
     for _ in range(1000):
         args={"structureId":structure,"pageSize":100}
         if token: args["pageToken"]=token
@@ -110,7 +112,10 @@ def export(provider,structure=None):
             for r in rows:
                 rid=r.get("automationId") if isinstance(r,dict) else None
                 if not isinstance(rid,str) or not rid: failures.append({"id":rid,"reason":"missing ID"}); continue
-                try: details.append(a.call("alexa_get_routine",{"automationId":rid}))
+                try:
+                    detail=a.call("alexa_get_routine",{"automationId":rid})
+                    if not isinstance(detail,dict) or detail.get("automationId")!=rid: raise ValueError("Routine ID mismatch")
+                    details.append(detail)
                 except Exception as e: failures.append({"id":rid,"reason":type(e).__name__})
         return save(provider,{"list":rows,"details":details,"failures":failures},{"listed":len(rows),"recovered":len(details),"failed":len(failures),"coverage":"unverified-empty" if not rows else "partial" if failures or len(rows)>=2000 else "accessible-list-recovered; account completeness unverified"})
     if provider=="google":
@@ -122,7 +127,9 @@ def export(provider,structure=None):
             ids=[structure]
         pages={}; failures=[]
         for sid in ids:
-            try: pages[sid]=google_pages(sid)
+            try:
+                pages[sid]=[]
+                google_pages(sid,pages[sid])
             except Exception as e: failures.append({"structureId":sid,"reason":type(e).__name__})
         n=sum(len(p["automations"]) for pp in pages.values() for p in pp)
         return save(provider,{"homes":homes,"pages":pages,"failures":failures},{"structures":len(ids),"recovered":n,"failed_structures":len(failures),"coverage":"partial" if failures else "unverified-empty" if not n else "accessible-home-automations; legacy personal routines unverified"})
@@ -159,6 +166,25 @@ def rpc(req):
     else: return {"jsonrpc":"2.0","id":i,"error":{"code":-32601,"message":"Method not found"}}
     return {"jsonrpc":"2.0","id":i,"result":v}
 if __name__=="__main__":
+    if len(sys.argv)>1:
+        import argparse
+        parser=argparse.ArgumentParser(description="Local routine interrogation; never writes to providers")
+        sub=parser.add_subparsers(dest="command",required=True)
+        sub.add_parser("status")
+        lib=sub.add_parser("library"); lib.add_argument("--query",default="")
+        exp=sub.add_parser("export"); exp.add_argument("provider",choices=["alexa","google"]); exp.add_argument("--structure-id")
+        a=parser.parse_args()
+        try:
+            if a.command=="status": result=dispatch("status",{})
+            elif a.command=="library": result=dispatch("smart_mouth_library",{"query":a.query})
+            else:
+                args={"provider":a.provider}
+                if a.structure_id: args["structureId"]=a.structure_id
+                result=dispatch("export_routines",args)
+            print(pack(result))
+        except Exception as e:
+            print("FAILED: "+(str(e) if isinstance(e,(RuntimeError,PermissionError,ValueError)) else type(e).__name__),file=sys.stderr); sys.exit(1)
+        sys.exit(0)
     for line in sys.stdin:
         try:
             r=rpc(json.loads(line))

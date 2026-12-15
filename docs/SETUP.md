@@ -14,3 +14,6 @@ Archives: ~/.local/share/smart-assistant-interrogator/exports (override SAI_EXPO
 
 ## Historical evidence and templates
 The forty entries in routines/smart-mouth.json were copied verbatim from the provided Alexa routine builder. They are templates, not confirmed installed routines. Google Home 2017 videos remain private user-provided artifacts; do not publish them or infer exact speech without transcription. Historical JSON/recording import is documented as a manual evidence lane, not an automated extractor. Keep provider, original filename, SHA-256, capture timestamp, and transcript confidence; never mix with live data. 
+
+## Direct CLI on Android/Termux
+After provider setup, use `python3 server.py status`, `python3 server.py library`, `python3 server.py export alexa`, or `python3 server.py export google` (optionally `--structure-id ID`). This path does not require a ChatGPT mobile connection. Google OAuth is still an operator prerequisite.
