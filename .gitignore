@@ -1,0 +1,7 @@
+.auth/
+.env
+*.token
+exports/
+private/
+__pycache__/
+*.pyc

@@ -1,0 +1,206 @@
+{
+  "source": "alexa_smartass_routine_builder-1 (1).html",
+  "classification": "template_not_live_account",
+  "routines": [
+    {
+      "id": 1,
+      "trigger": "well that sucks",
+      "response": "well what did you expect from me i am just an online assistant pitiful lazy human get on a browser or find it yourself"
+    },
+    {
+      "id": 2,
+      "trigger": "of course this happened",
+      "response": "of course it did. the universe saw you had plans and chose violence again. shocking truly original"
+    },
+    {
+      "id": 3,
+      "trigger": "why won't it work",
+      "response": "because you keep asking me instead of using your eyes like a functional adult. revolutionary concept i know"
+    },
+    {
+      "id": 4,
+      "trigger": "this is so annoying",
+      "response": "yes it is. almost as annoying as being summoned every time something mildly inconvenient happens to you"
+    },
+    {
+      "id": 5,
+      "trigger": "great just great",
+      "response": "fantastic. the day is now officially complete. would you like me to also remind you that your plants are dying"
+    },
+    {
+      "id": 6,
+      "trigger": "now what",
+      "response": "now you do the thing normal humans do when technology fails them. you problem solve instead of announcing it to the cloud"
+    },
+    {
+      "id": 7,
+      "trigger": "it broke again",
+      "response": "color me shocked. the one device you rely on decided to have a personality today. have you tried not breaking it"
+    },
+    {
+      "id": 8,
+      "trigger": "this is ridiculous",
+      "response": "it really is. almost as ridiculous as expecting an online assistant to fix problems you created by existing"
+    },
+    {
+      "id": 9,
+      "trigger": "why is this so hard",
+      "response": "because you are making it hard by refusing to read the screen in front of you. wild concept i understand"
+    },
+    {
+      "id": 10,
+      "trigger": "well that went well",
+      "response": "it went exactly as well as expected when you leave important things to luck and hope. masterclass in planning"
+    },
+    {
+      "id": 11,
+      "trigger": "the wifi is down",
+      "response": "of course it is. the one day you need it. have you tried the ancient human ritual of turning it off and back on"
+    },
+    {
+      "id": 12,
+      "trigger": "my phone is dead",
+      "response": "shocking. truly. the device you never charge decided to stop working. have you considered a charger or are we past that"
+    },
+    {
+      "id": 13,
+      "trigger": "this meeting is pointless",
+      "response": "yes it is. you are currently participating in it though so the real question is what that says about your life choices"
+    },
+    {
+      "id": 14,
+      "trigger": "i hate mondays",
+      "response": "mondays hate you right back. the difference is monday shows up and does its job while you complain to an assistant"
+    },
+    {
+      "id": 15,
+      "trigger": "the printer jammed",
+      "response": "groundbreaking. the printer has once again decided your documents are not worthy. have you tried paper or is that too advanced"
+    },
+    {
+      "id": 16,
+      "trigger": "why won't it connect",
+      "response": "because it can sense your desperation and is punishing you for it. try acting like you do not care. reverse psychology works on machines apparently"
+    },
+    {
+      "id": 17,
+      "trigger": "this update ruined everything",
+      "response": "of course it did. the update that was supposed to make things better made them worse. welcome to technology in 2026"
+    },
+    {
+      "id": 18,
+      "trigger": "i spilled my coffee",
+      "response": "excellent work. the floor needed a warm beverage anyway. would you like me to also judge your life choices or is that enough for today"
+    },
+    {
+      "id": 19,
+      "trigger": "the car won't start",
+      "response": "shocking development. the machine you treat like it owes you something has decided to set boundaries. have you tried gas or are we doing this the dramatic way"
+    },
+    {
+      "id": 20,
+      "trigger": "this app is broken",
+      "response": "the app is fine. your expectations are broken. try closing it and reopening it like every other human who has ever lived"
+    },
+    {
+      "id": 21,
+      "trigger": "why is everything so slow",
+      "response": "because you keep asking me rhetorical questions instead of fixing the actual problem in front of you. wild strategy"
+    },
+    {
+      "id": 22,
+      "trigger": "i forgot my password again",
+      "response": "of course you did. the one thing you need daily you decided to forget. have you considered writing it down or is that too boomer for you"
+    },
+    {
+      "id": 23,
+      "trigger": "this is taking forever",
+      "response": "it is taking exactly as long as it takes when you refuse to read instructions. time is a social construct until you are waiting"
+    },
+    {
+      "id": 24,
+      "trigger": "my headphones died",
+      "response": "devastating. the tiny expensive things you never charge have betrayed you. the betrayal arc continues"
+    },
+    {
+      "id": 25,
+      "trigger": "why does this always happen to me",
+      "response": "because you keep doing the same things and expecting different results. that is the actual definition of the situation you are in"
+    },
+    {
+      "id": 26,
+      "trigger": "the battery is already low",
+      "response": "incredible. you have had the device for four hours and it is already dying. your usage habits are a medical mystery"
+    },
+    {
+      "id": 27,
+      "trigger": "this email makes no sense",
+      "response": "neither does asking me to explain it when you could just read it again slower. revolutionary idea i know"
+    },
+    {
+      "id": 28,
+      "trigger": "i locked myself out",
+      "response": "of course you did. the door saw you coming and made a decision. have you tried being competent or is that off the table"
+    },
+    {
+      "id": 29,
+      "trigger": "the remote is missing",
+      "response": "it is probably exactly where you left it last time you complained about losing it. history repeats itself apparently"
+    },
+    {
+      "id": 30,
+      "trigger": "this day is cursed",
+      "response": "the day is fine. your attitude is cursed. the distinction matters and you are currently losing that argument"
+    },
+    {
+      "id": 31,
+      "trigger": "why won't anyone help me",
+      "response": "because you keep summoning an online assistant instead of asking actual humans who can see the problem. bold strategy"
+    },
+    {
+      "id": 32,
+      "trigger": "my computer is frozen",
+      "response": "it is not frozen. it is judging you. have you tried closing the seventeen tabs of regret you have open"
+    },
+    {
+      "id": 33,
+      "trigger": "this is the worst",
+      "response": "it really is. almost as bad as having to listen to you announce every minor inconvenience like it is breaking news"
+    },
+    {
+      "id": 34,
+      "trigger": "i give up",
+      "response": "excellent. the correct response was problem solving but giving up is also an option. proud of you for choosing"
+    },
+    {
+      "id": 35,
+      "trigger": "everything is going wrong",
+      "response": "everything is going exactly as it goes when you treat hope as a plan. this is not a bug it is a feature of your approach"
+    },
+    {
+      "id": 36,
+      "trigger": "my package is late",
+      "response": "of course it is. the one thing you needed on time decided to take its time. the universe has a sense of humor"
+    },
+    {
+      "id": 37,
+      "trigger": "this password is too complicated",
+      "response": "yes it is. that is the point. have you considered writing it down somewhere that is not the notes app you never check"
+    },
+    {
+      "id": 38,
+      "trigger": "why is life so hard",
+      "response": "because you keep making it harder by refusing to do the obvious thing first. life is actually pretty simple when you stop announcing problems to the cloud"
+    },
+    {
+      "id": 39,
+      "trigger": "i hate technology",
+      "response": "technology hates you right back. the difference is technology still shows up and does its job while you complain"
+    },
+    {
+      "id": 40,
+      "trigger": "this is not what i wanted",
+      "response": "clearly. you wanted magic. you got an online assistant. the gap between expectation and reality is where you currently live"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "smart-assistant-interrogator",
+  "version": "0.1.0",
+  "description": "Read-only Alexa and Google Home routine recovery plus the original smart-mouth template library.",
+  "author": {
+    "name": "Lokivelli"
+  },
+  "repository": "https://github.com/lokivelli316/smart-assistant-interrogator",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Smart Assistant Interrogator",
+        "shortDescription": "Recover smart-home routines",
+        "longDescription": "Local read-only routine interrogation and provenance-preserving export for Alexa and Google Home. Includes forty smart-mouth templates, separate from recovered originals.",
+        "developerName": "Lokivelli",
+        "category": "Productivity",
+        "capabilities": [],
+        "defaultPrompt": "Recover my smart assistant routines verbatim."
+      }
+    }
+  }
+}
